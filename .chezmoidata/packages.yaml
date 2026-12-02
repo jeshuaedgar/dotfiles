@@ -50,6 +50,7 @@ packages:
       - ghostty
       - visual-studio-code
       - 1password
+      - 1password-cli
       - localsend
       - spotify
       - nikitabobko/tap/aerospace

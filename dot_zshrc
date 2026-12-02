@@ -71,6 +71,11 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 export EDITOR='nvim'
 alias vim="nvim"
 alias gg="lazygit"
+oc() {
+  local pat
+  pat="$(op read 'op://fpxsakqxpnasnkpcbt6m3zxjsq/g7i5hjy2b2v7ncfzicufgwmxca/password' --account QWSP75SLGBDUFHW4WBAPQZKZ2Y)" || return
+  ADO_SMA_PAT_B64="$pat" opencode --standalone "$@"
+}
 
 # activate mise
 eval "$(mise activate zsh)"

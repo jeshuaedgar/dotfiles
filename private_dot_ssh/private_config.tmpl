@@ -1,0 +1,37 @@
+Host *
+	AddKeysToAgent yes
+{{ if eq .chezmoi.os "darwin" }}	UseKeychain yes
+{{ end }}
+Host github.com-work
+	HostName github.com
+	User git
+	IdentityFile ~/.ssh/github-work
+	IdentityAgent none
+	IdentitiesOnly yes
+
+Host github.com-personal
+	HostName github.com
+	User git
+	IdentityFile ~/.ssh/github-personal
+	IdentityAgent none
+	IdentitiesOnly yes
+
+Host ssh.dev.azure.com-work
+	HostName ssh.dev.azure.com
+	User git
+	IdentityFile ~/.ssh/azure-devops-work
+	IdentityAgent none
+	IdentitiesOnly yes
+
+Host ssh.dev.azure.com-admin
+	HostName ssh.dev.azure.com
+	User git
+	IdentityFile ~/.ssh/azure-devops-work-admin
+	IdentityAgent none
+	IdentitiesOnly yes
+
+Host ssh.dev.azure.com
+	User git
+	IdentityFile ~/.ssh/azure-devops-work
+	IdentityAgent none
+	IdentitiesOnly yes

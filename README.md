@@ -22,6 +22,8 @@ Personal dotfiles managed with chezmoi.
   chezmoi apply --init
   ```
 
+SSH keys are pulled from 1Password on `chezmoi apply` (see `.chezmoidata/ssh_keys.yaml`); enable Settings → Developer → "Integrate with 1Password CLI" and unlock 1Password first.
+
 ## Validation commands
 
 After bootstrap, these should succeed:

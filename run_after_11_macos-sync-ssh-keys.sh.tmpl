@@ -1,0 +1,47 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# Ensure SSH private keys exist in ~/.ssh; fetch any missing ones from 1Password.
+# Existing valid keys are never touched, and key material is never printed.
+set -uo pipefail
+
+account={{ .ssh_keys.account | quote }}
+ssh_dir="$HOME/.ssh"
+mkdir -p "$ssh_dir"
+chmod 700 "$ssh_dir"
+umask 077
+
+key_is_valid() { ssh-keygen -y -P "" -f "$1" >/dev/null 2>&1; }
+
+fetch_key() { # file vault item
+  local file="$1" vault="$2" item="$3" tmp
+  tmp="$(mktemp "$ssh_dir/.${file}.XXXXXX")"
+  if op read "op://${vault}/${item}/private key?ssh-format=openssh" --account "$account" --force --out-file "$tmp" >/dev/null 2>&1 &&
+    [ -s "$tmp" ] && key_is_valid "$tmp"; then
+    printf '\n' >>"$tmp"
+    mv "$tmp" "$ssh_dir/$file"
+    chmod 600 "$ssh_dir/$file"
+    echo "ssh-keys: fetched $file from 1Password"
+  else
+    rm -f "$tmp"
+    echo "ssh-keys: WARNING could not fetch $file (is 1Password unlocked with CLI integration on?)" >&2
+    return 1
+  fi
+}
+
+missing=0
+{{ range .ssh_keys.items }}
+if ! { [ -f "$ssh_dir/{{ .file }}" ] && key_is_valid "$ssh_dir/{{ .file }}"; }; then
+  if command -v op >/dev/null 2>&1; then
+    fetch_key {{ .file | quote }} {{ .vault | quote }} {{ .item | quote }} || missing=1
+  else
+    echo "ssh-keys: WARNING 'op' not installed, cannot fetch {{ .file }}" >&2
+    missing=1
+  fi
+fi
+if [ -f "$ssh_dir/{{ .file }}" ] && [ ! -f "$ssh_dir/{{ .file }}.pub" ]; then
+  ssh-keygen -y -f "$ssh_dir/{{ .file }}" >"$ssh_dir/{{ .file }}.pub" 2>/dev/null && chmod 600 "$ssh_dir/{{ .file }}.pub"
+fi
+{{ end }}
+# Never fail the whole apply because of a locked vault.
+exit 0
+{{- end -}}

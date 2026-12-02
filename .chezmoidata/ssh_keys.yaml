@@ -1,0 +1,9 @@
+# 1Password references only (IDs, no secrets). Private keys are pulled on demand
+# by run_after_11_macos-sync-ssh-keys.sh.tmpl when the file is missing.
+ssh_keys:
+  account: 75TFBUKKMZHXBGN3R33KK6HLQQ
+  items:
+    - { file: github-work,              vault: q36eoxn4c6rb3kbkmjv75zq73q, item: utwynzlyihsnfmnoertzio62tm }
+    - { file: github-personal,          vault: 4s4dstosb5ovxu6ged2hdlolvq, item: ss6nlmdqfh72w6nza5v6kll33i }
+    - { file: azure-devops-work,        vault: q36eoxn4c6rb3kbkmjv75zq73q, item: ss2alkdk3pnvrzy64zyvnnzdnu }
+    - { file: azure-devops-work-admin,  vault: 4s4dstosb5ovxu6ged2hdlolvq, item: qskhiws7xovnbdai5pekbggyoe }
