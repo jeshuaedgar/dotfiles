@@ -2,36 +2,30 @@ Host *
 	AddKeysToAgent yes
 {{ if eq .chezmoi.os "darwin" }}	UseKeychain yes
 {{ end }}
-Host github.com-work
-	HostName github.com
+# GitHub: work key under ~/workspace/work, personal key everywhere else
+Match host github.com exec "case \"$PWD\" in \"$HOME\"/workspace/work|\"$HOME\"/workspace/work/*) exit 0;; *) exit 1;; esac"
 	User git
 	IdentityFile ~/.ssh/github-work
-	IdentityAgent none
 	IdentitiesOnly yes
+	IdentityAgent none
 
-Host github.com-personal
-	HostName github.com
+Host github.com
 	User git
 	IdentityFile ~/.ssh/github-personal
-	IdentityAgent none
 	IdentitiesOnly yes
+	IdentityAgent none
 
-Host ssh.dev.azure.com-work
-	HostName ssh.dev.azure.com
+# Azure DevOps: work key by default; use the -admin host in the remote URL
+# for the admin account (git@ssh.dev.azure.com-admin:v3/...)
+Host ssh.dev.azure.com
 	User git
 	IdentityFile ~/.ssh/azure-devops-work
-	IdentityAgent none
 	IdentitiesOnly yes
+	IdentityAgent none
 
 Host ssh.dev.azure.com-admin
 	HostName ssh.dev.azure.com
 	User git
 	IdentityFile ~/.ssh/azure-devops-work-admin
-	IdentityAgent none
 	IdentitiesOnly yes
-
-Host ssh.dev.azure.com
-	User git
-	IdentityFile ~/.ssh/azure-devops-work
 	IdentityAgent none
-	IdentitiesOnly yes
